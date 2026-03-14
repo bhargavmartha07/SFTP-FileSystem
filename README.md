@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SFTP File Manager 🚀
 
-## Getting Started
+A secure, high-performance, browser-based SFTP file manager built with **Next.js 16**, **React 19**, and **Tailwind CSS v4**.
 
-First, run the development server:
+![Main Interface Mockup](https://raw.githubusercontent.com/lucide-dev/lucide/main/icons/file-code.svg) <!-- Placeholder for actual screenshot if available -->
+
+## ✨ Key Features
+
+- **🚀 High-Performance Streaming**: Large file uploads and downloads are handled using direct SFTP streams (via `busboy` and `ssh2`), ensuring minimal memory footprint.
+- **💎 Premium Design**: A modern "Glassmorphism" UI with responsive layouts, smooth animations, and skeleton loaders for directory navigation.
+- **🛡️ Security First**: Robust path validation to prevent traversal attacks and secure handling of SFTP credentials.
+- **📁 Full Directory Management**: Support for listing, creating, renaming, and deleting both files and folders.
+- **🔍 File Previews**: Real-time previews for images and text-based files (code, logs, config) without full downloads.
+- **🐳 Docker Ready**: Fully containerized environment using Docker Compose, including a built-in SFTP server for testing.
+
+## 🛠️ Technology Stack
+
+- **Framework**: [Next.js 16](https://nextjs.org/) (App Router)
+- **Library**: [React 19](https://react.dev/)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
+- **Backend**: Node.js (Next.js Node runtime)
+- **SFTP Engine**: [ssh2-sftp-client](https://www.npmjs.com/package/ssh2-sftp-client)
+- **Streaming**: [busboy](https://www.npmjs.com/package/busboy)
+- **Containerization**: Docker & Docker Compose
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 20+
+- Docker & Docker Compose (optional but recommended)
+
+### Environment Setup
+
+Create a `.env` file in the root directory (refer to `.env.example`):
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+SFTP_HOST=localhost
+SFTP_PORT=2222
+SFTP_USER=testuser
+SFTP_PASSWORD=testpass
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Running with Docker (Recommended)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The easiest way to start both the application and a local SFTP server:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+docker-compose up --build
+```
 
-## Learn More
+The app will be available at `http://localhost:3000`.
 
-To learn more about Next.js, take a look at the following resources:
+### Local Development
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Start the development server:
+   ```bash
+   npm run dev
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📂 Project Structure
 
-## Deploy on Vercel
+- `src/app/` - Next.js App Router (Routes & Components)
+- `src/app/api/sftp/` - Backend API endpoints for file operations
+- `src/lib/` - Shared utility functions (SFTP connection, Path validation)
+- `public/` - Static assets
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🛡️ Path Validation
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The backend uses a strict validation layer:
+- Ensures all operations are scoped to the `/upload` directory.
+- Blocks any attempts at directory traversal (`..`).
+
+## 📜 License
+
+MIT
